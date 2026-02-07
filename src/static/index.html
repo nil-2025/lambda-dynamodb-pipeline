@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DynamoDB Interface</title>
+</head>
+<body>
+  <h2>Lambda + DynamoDB</h2>
+
+  <input id="val" placeholder="Enter value" />
+  <button onclick="save()">Save</button>
+
+  <pre id="out"></pre>
+
+  <script>
+    async function save() {
+      const v = document.getElementById("val").value;
+      await fetch("/api/item", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({value: v})
+      });
+      load();
+    }
+
+    async function load() {
+      const res = await fetch("/api/item");
+      document.getElementById("out").textContent =
+        JSON.stringify(await res.json(), null, 2);
+    }
+
+    load();
+  </script>
+</body>
+</html>

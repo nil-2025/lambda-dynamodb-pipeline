@@ -1,0 +1,15 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+  build:
+    commands:
+      - zip -r lambda.zip src/*
+      - aws s3 cp lambda.zip s3://$ARTIFACT_BUCKET/lambda.zip
+      - aws cloudformation deploy \
+          --template-file infra/template.yaml \
+          --stack-name lambda-dynamodb-ui \
+          --capabilities CAPABILITY_IAM \
+          --parameter-overrides ArtifactBucket=$ARTIFACT_BUCKET
